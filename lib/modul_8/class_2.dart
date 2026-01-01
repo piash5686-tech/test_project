@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:todo_app/modul_8/home_2.dart';
 
 import '../home.dart';
+import 'dashboard.dart';
 
 class Pinkeypage extends StatelessWidget {
   const Pinkeypage({super.key});
@@ -9,6 +10,8 @@ class Pinkeypage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _foramkey = GlobalKey<FormState>();
+    TextEditingController phoneController = TextEditingController();
+    TextEditingController passwordController = TextEditingController();
     return Scaffold(
       appBar: AppBar(
           title: Text('Login')
@@ -52,6 +55,7 @@ class Pinkeypage extends StatelessWidget {
                 children: [
                   Text('phone number'),
                   TextFormField(
+                    controller:phoneController ,
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
                       hintText: "Phone number",
@@ -69,6 +73,7 @@ class Pinkeypage extends StatelessWidget {
                   ),
                   SizedBox(height: 20),
                   TextFormField(
+                    controller: passwordController,
                     obscureText: true,
                     decoration: InputDecoration(
                       hintText: "Password",
@@ -105,14 +110,29 @@ class Pinkeypage extends StatelessWidget {
                       child: Text('submit'),
                     ),
                   ),
+
+                 //Navigator name
+                  ElevatedButton(onPressed: (){
+                    Navigator.pushNamed(context, 'btns');
+                  }, child: Text('BTNS')),
+                  ElevatedButton(onPressed: (){
+                    Navigator.pushReplacementNamed(context, 'home');
+                  }, child: Text('Home')),
+                 ElevatedButton(onPressed: (){
+                   Navigator.pushNamed(context, 'Dashbord',arguments:{
+                     'phone':phoneController.text,
+                     'name':'Md.Piyas khan'
+                   } );
+                 }, child: Text('Dashbord')),
                  ElevatedButton(onPressed: (){
                    Navigator.push(context,
                        MaterialPageRoute(builder: (context) => HomeTwo() ));
                  }, child: Text("Piyas vai-1 ")),
-                  ElevatedButton(onPressed: (){
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) => HomeTwo() ));
-                  }, child: Text("Piyas vai-2 ")),
+                  // ElevatedButton(
+                  //     onPressed: (){
+                  //   Navigator.pushReplacement(context,
+                  //       MaterialPageRoute(builder: (context) => Dashbord(phone: phoneController.text,) ));
+                  // }, child: Text(" Dashbord  ")),
 
                 ],
               ),
